@@ -5,7 +5,7 @@ window.TOFU_CONFIG = {
 
   // Polar.sh checkout links (Card / Apple Pay -> VND bank payout via Stripe Connect Express)
   polarBundleCheckoutUrl: "https://buy.polar.sh/polar_cl_REPLACE_WITH_YOUR_BUNDLE_ID",
-  polarCustomGigUrl: "https://buy.polar.sh/polar_cl_REPLACE_WITH_YOUR_GIG_ID",
+  polarCustomGigUrl: "https://buy.polar.sh/polar_cl_OGqJePQIGKIhOEvMACKOmvuY7PaL06TFus7hT3cWwoH",
 
   // VietQR domestic bank transfer
   vietqr: {
