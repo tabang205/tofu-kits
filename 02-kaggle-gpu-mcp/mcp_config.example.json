@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kaggle-gpu": {
+      "command": "python",
+      "args": ["/ABS/PATH/TO/02-kaggle-gpu-mcp/kaggle_mcp_server.py"],
+      "env": {
+        "KAGGLE_USERNAME": "your_kaggle_username",
+        "KAGGLE_KEY": "your_kaggle_api_key",
+        "TOFU_KAGGLE_TIMEOUT_S": "120"
+      }
+    }
+  }
+}

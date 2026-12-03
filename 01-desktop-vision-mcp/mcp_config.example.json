@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "desktop-vision": {
+      "command": "python",
+      "args": ["/ABS/PATH/TO/01-desktop-vision-mcp/desktop_vision_mcp.py"],
+      "env": {
+        "TOFU_VISION_SNAPSHOT_DIR": "/ABS/PATH/TO/01-desktop-vision-mcp/snapshots"
+      }
+    }
+  }
+}

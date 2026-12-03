@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tofu/kits | Python MCP and Data Engineering Starter Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --ink: #09090b;
+      --paper: #fafafa;
+      --card: #ffffff;
+      --hairline: #e4e4e7;
+      --muted: #52525b;
+      --accent: #2563eb;
+    }
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+    code, pre, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Modern Web Guidance: Tabs indicator via aria-selected and ::after border */
+    [role="tablist"] {
+      display: flex;
+      gap: 1.125rem;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--hairline);
+      scrollbar-width: none;
+    }
+    [role="tablist"]::-webkit-scrollbar {
+      display: none;
+    }
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      padding: 0.65rem 0.125rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    [role="tab"]:hover {
+      color: var(--ink);
+    }
+    [role="tab"][aria-selected="true"] {
+      color: var(--ink);
+    }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 2px solid var(--accent);
+    }
+
+    /* Modern Web Guidance: Native top-layer modal scroll containment */
+    dialog:modal {
+      overscroll-behavior: contain;
+      margin: auto;
+      max-width: 28rem;
+      width: calc(100% - 2rem);
+      border: 1px solid var(--hairline);
+      border-radius: 0.75rem;
+      background: var(--card);
+      color: var(--ink);
+      padding: 0;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgb(9 9 11 / 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="border-b border-zinc-200 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="#" class="mono text-sm font-semibold tracking-tight text-zinc-950">tofu/kits</a>
+        <span class="mono text-xs text-zinc-500">v1.1</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="inline-flex items-center gap-1 text-xs border border-zinc-200 rounded-md p-0.5 bg-zinc-50" role="group" aria-label="Language switch">
+          <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-2 py-1 rounded font-medium bg-white text-zinc-950 border border-zinc-200 cursor-pointer">EN</button>
+          <button id="btn-lang-vi" type="button" onclick="setLang('vi')" class="px-2 py-1 rounded font-medium text-zinc-600 hover:text-zinc-950 cursor-pointer">VI</button>
+        </div>
+        <a id="nav-support" href="mailto:tofu.labs.dev@gmail.com" class="mono text-xs text-zinc-600 hover:text-zinc-950">support</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Direct Engineering Notes + Interactive File Inspector -->
+      <div class="lg:col-span-7 space-y-8 min-w-0">
+        <section class="space-y-3">
+          <p class="mono text-xs text-blue-600 font-medium">tofu-python-kits-v1.1.zip</p>
+          <h1 data-i18n="hero_title" class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 leading-snug">
+            Four standalone Python kits for desktop MCP control, Kaggle GPUs, leak-free tabular ML, and financial PDF search.
+          </h1>
+          <p data-i18n="hero_desc" class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+            I extracted these from working automation and data engineering projects, stripped machine-specific paths and keys, and added offline quickstart scripts that finish in a few seconds.
+          </p>
+        </section>
+
+        <!-- Accessible Tabs per Modern Web Guidance -->
+        <section aria-label="Package contents" class="bg-white border border-zinc-200 rounded-lg p-5 space-y-4">
+          <div id="kit-tablist" role="tablist" aria-label="Starter kits">
+            <button type="button" role="tab" id="tab-0" aria-selected="true" onclick="activateTab(0)">01_vision_mcp</button>
+            <button type="button" role="tab" id="tab-1" aria-selected="false" onclick="activateTab(1)">02_kaggle_mcp</button>
+            <button type="button" role="tab" id="tab-2" aria-selected="false" onclick="activateTab(2)">03_leakfree_ml</button>
+            <button type="button" role="tab" id="tab-3" aria-selected="false" onclick="activateTab(3)">04_financial_rag</button>
+          </div>
+
+          <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0">
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="mono font-medium text-zinc-900">01-desktop-vision-mcp/desktop_vision_mcp.py</span>
+                <span class="mono text-zinc-500">405 lines · Windows</span>
+              </div>
+              <p data-i18n="p0_desc" class="text-sm text-zinc-600 leading-relaxed">
+                Uses mss and OpenCV frame diffs to watch a target window, and PyDirectInput hardware ScanCodes so DirectX apps and elevated UIs do not drop virtual clicks.
+              </p>
+              <pre class="bg-zinc-950 text-zinc-100 rounded-md p-4 text-xs overflow-x-auto leading-relaxed"><code>@mcp.tool()
+def wait_for_change(timeout_s: float = 5.0, min_change_pct: float = 0.02):
+    win = _resolve_target_window(title_substring)
+    baseline = _grab_region_bgr(win)
+    while time.perf_counter() &lt; deadline:
+        pct, regions = compute_frame_diff(baseline, _grab_region_bgr(win))
+        if pct &gt;= min_change_pct:
+            return {"changed": True, "regions": regions}</code></pre>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden="until-found">
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="mono font-medium text-zinc-900">02-kaggle-gpu-mcp/kaggle_mcp_server.py</span>
+                <span class="mono text-zinc-500">98 lines · 7 tools</span>
+              </div>
+              <p data-i18n="p1_desc" class="text-sm text-zinc-600 leading-relaxed">
+                Wraps the Kaggle CLI with configurable subprocess timeouts so your editor can push GPU notebooks, poll kernel runs, and pull checkpoints back locally.
+              </p>
+              <pre class="bg-zinc-950 text-zinc-100 rounded-md p-4 text-xs overflow-x-auto leading-relaxed"><code>@mcp.tool()
+def kaggle_kernels_push(kernel_dir: str) -> str:
+    return run_kaggle_cli(["kernels", "push", "-p", str(Path(kernel_dir).resolve())])
+
+@mcp.tool()
+def kaggle_kernels_output(kernel_slug: str, output_path: str) -> str:
+    return run_kaggle_cli(["kernels", "output", kernel_slug, "-p", output_path])</code></pre>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden="until-found">
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="mono font-medium text-zinc-900">03-leakfree-tabular-ml-workbench/sql/point_in_time_asof.sql</span>
+                <span class="mono text-zinc-500">DuckDB + FastAPI</span>
+              </div>
+              <p data-i18n="p2_desc" class="text-sm text-zinc-600 leading-relaxed">
+                Computes vendor history using DuckDB ASOF LEFT JOIN strictly prior to invoice_date, plus an O(N log N) two-heap running median and a future-mutation assertion test.
+              </p>
+              <pre class="bg-zinc-950 text-zinc-100 rounded-md p-4 text-xs overflow-x-auto leading-relaxed"><code>SELECT b.*, COALESCE(vp.cum_paid_cnt, 0) AS vendor_prior_paid_count
+FROM base_invoices AS b
+ASOF LEFT JOIN vendor_prefix AS vp
+  ON b.supplier_number = vp.supplier_number
+ AND vp.pay_day &lt; b.inv_day; -- WHY: strict &lt; excludes same-day payments</code></pre>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden="until-found">
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="mono font-medium text-zinc-900">04-local-financial-pdf-rag/rag_engine.py</span>
+                <span class="mono text-zinc-500">Pure Python TF-IDF</span>
+              </div>
+              <p data-i18n="p3_desc" class="text-sm text-zinc-600 leading-relaxed">
+                Splits Markdown and PDF filings along section headings so financial tables stay intact. Runs locally via TF-IDF cosine search with Gemini, OpenAI, Ollama, or offline extractive mode.
+              </p>
+              <pre class="bg-zinc-950 text-zinc-100 rounded-md p-4 text-xs overflow-x-auto leading-relaxed"><code>retriever = LocalTFIDFRetriever()
+retriever.index_directory(Path("sample_docs"))
+hits = retriever.search("What is the minimum cash debt covenant?", top_k=2)
+res = answer_with_provider(query, hits, provider="auto")</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Archive Manifest Table -->
+        <section class="bg-white border border-zinc-200 rounded-lg overflow-hidden">
+          <div class="px-5 py-3 border-b border-zinc-200 flex items-center justify-between">
+            <h2 data-i18n="manifest_title" class="text-sm font-semibold text-zinc-900">Archive manifest</h2>
+            <span class="mono text-xs text-zinc-500">25 files · 28 KB zip</span>
+          </div>
+          <table class="w-full text-left text-xs">
+            <tbody class="divide-y divide-zinc-100">
+              <tr>
+                <td class="px-5 py-2.5 mono text-zinc-800">01-desktop-vision-mcp/</td>
+                <td data-i18n="m0" class="px-5 py-2.5 text-zinc-600">mss + OpenCV frame-diff MCP &amp; DirectX ScanCode input</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 mono text-zinc-800">02-kaggle-gpu-mcp/</td>
+                <td data-i18n="m1" class="px-5 py-2.5 text-zinc-600">7-tool Kaggle kernel, dataset, and model MCP bridge</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 mono text-zinc-800">03-leakfree-tabular-ml-workbench/</td>
+                <td data-i18n="m2" class="px-5 py-2.5 text-zinc-600">Synthetic data generator, DuckDB ASOF SQL, isotonic GBDT &amp; FastAPI UI</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 mono text-zinc-800">04-local-financial-pdf-rag/</td>
+                <td data-i18n="m3" class="px-5 py-2.5 text-zinc-600">Table-safe chunker, TF-IDF retriever, Gemini/OpenAI/Ollama adapters</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-2.5 mono text-zinc-800">COMMERCIAL_LICENSE.txt</td>
+                <td data-i18n="m4" class="px-5 py-2.5 text-zinc-600">Use in unlimited personal and client apps (no raw template resale)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Purchase & 24h Custom Task Card -->
+      <aside class="lg:col-span-5 space-y-4 lg:sticky lg:top-6">
+        <div class="bg-white border border-zinc-200 rounded-lg p-6 space-y-5">
+          <div class="flex items-baseline justify-between border-b border-zinc-100 pb-4">
+            <div>
+              <h2 data-i18n="bundle_title" class="text-base font-semibold text-zinc-950">tofu-python-kits (v1.1)</h2>
+              <p data-i18n="bundle_sub" class="text-xs text-zinc-500 mt-0.5">Instant .zip download · Single commercial license</p>
+            </div>
+            <div class="text-right">
+              <div id="bundle-price" class="mono text-2xl font-semibold text-zinc-950">$19</div>
+              <div id="bundle-alt-price" class="mono text-xs text-zinc-500">399.000đ VietQR</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" onclick="openPolarCheckout('bundle')" class="w-full py-2.5 px-4 rounded-md bg-zinc-950 hover:bg-zinc-800 text-white font-medium text-sm transition cursor-pointer" data-i18n="btn_polar_bundle">
+              Buy via Polar.sh ($19 · Card / Apple Pay)
+            </button>
+            <button type="button" command="show-modal" commandfor="vietqr-dialog" onclick="prepareVietQR('bundle')" class="w-full py-2.5 px-4 rounded-md bg-white hover:bg-zinc-50 text-zinc-900 font-medium text-sm border border-zinc-300 transition cursor-pointer" data-i18n="btn_vietqr_bundle">
+              Pay via VietQR (399.000đ · Vietnam bank)
+            </button>
+          </div>
+
+          <p data-i18n="bundle_note" class="text-xs text-zinc-500 leading-relaxed">
+            Polar delivers the .zip immediately on payment. For VietQR transfers, enter your email in the QR modal and send the confirmation draft so I can reply with the link.
+          </p>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-lg p-6 space-y-4">
+          <div class="flex items-baseline justify-between border-b border-zinc-100 pb-3">
+            <div>
+              <h2 data-i18n="gig_title" class="text-sm font-semibold text-zinc-950">24h custom Python / scraping sprint</h2>
+              <p data-i18n="gig_sub" class="text-xs text-zinc-500 mt-0.5">Async delivery · Sample output before full payment</p>
+            </div>
+            <div class="text-right">
+              <div id="gig-price" class="mono text-lg font-semibold text-zinc-950">$29</div>
+              <div id="gig-alt-price" class="mono text-xs text-zinc-500">499.000đ</div>
+            </div>
+          </div>
+          <p data-i18n="gig_desc" class="text-xs text-zinc-600 leading-relaxed">
+            Small Playwright scraper, CSV/SQL cleanup script, FastAPI endpoint, or custom MCP server delivered as a runnable repo within 24 hours.
+          </p>
+          <div class="space-y-2">
+            <button type="button" onclick="openPolarCheckout('gig')" class="w-full py-2 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition cursor-pointer" data-i18n="btn_polar_gig">
+              Book 24h sprint via Polar.sh ($29)
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" command="show-modal" commandfor="vietqr-dialog" onclick="prepareVietQR('gig')" class="py-2 px-3 rounded-md bg-zinc-50 hover:bg-zinc-100 text-zinc-800 font-medium text-xs border border-zinc-200 transition cursor-pointer" data-i18n="btn_vietqr_gig">
+                VietQR (499k)
+              </button>
+              <button type="button" command="show-modal" commandfor="wise-dialog" onclick="prepareWiseDialog()" class="py-2 px-3 rounded-md bg-zinc-50 hover:bg-zinc-100 text-zinc-800 font-medium text-xs border border-zinc-200 transition cursor-pointer" data-i18n="btn_wise">
+                Wise / Remitly
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Native Modal Dialog: VietQR -->
+  <dialog id="vietqr-dialog" closedby="any" aria-labelledby="qr-dialog-title">
+    <div class="p-6 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <h1 id="qr-dialog-title" class="text-base font-semibold text-zinc-950">VietQR bank transfer</h1>
+        <form method="dialog">
+          <button type="submit" aria-label="Close" class="px-2 py-0.5 text-sm text-zinc-500 hover:text-zinc-950 rounded border border-zinc-200 cursor-pointer">Esc</button>
+        </form>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="buyer-email" class="block text-xs font-medium text-zinc-700" data-i18n="qr_email_label">Delivery email for your .zip link:</label>
+        <input id="buyer-email" type="email" autofocus placeholder="you@gmail.com" oninput="refreshVietQR()" class="w-full px-3 py-2 rounded-md bg-white border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-blue-600" />
+      </div>
+
+      <div class="bg-zinc-50 border border-zinc-200 rounded-md p-3 flex justify-center">
+        <img id="vietqr-img" src="" alt="VietQR payment code" class="w-52 h-52 object-contain bg-white" />
+      </div>
+
+      <div class="bg-zinc-50 border border-zinc-200 rounded-md p-3 text-xs space-y-1 text-zinc-700 mono">
+        <div>Bank: <strong id="qr-bank" class="text-zinc-950"></strong> | Acc: <strong id="qr-acc" class="text-zinc-950"></strong></div>
+        <div>Amount: <strong id="qr-amount" class="text-zinc-950"></strong></div>
+        <div>Memo: <span id="qr-memo" class="text-blue-700"></span></div>
+      </div>
+
+      <a id="qr-mailto-btn" href="#" class="block w-full text-center py-2.5 px-4 rounded-md bg-zinc-950 hover:bg-zinc-800 text-white font-medium text-sm transition" data-i18n="qr_confirm_btn">
+        Email transfer receipt for download link
+      </a>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Wise / Remitly -->
+  <dialog id="wise-dialog" closedby="any" aria-labelledby="wise-dialog-title">
+    <div class="p-6 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <h1 id="wise-dialog-title" class="text-base font-semibold text-zinc-950">Wise / Remitly to VND bank</h1>
+        <form method="dialog">
+          <button type="submit" aria-label="Close" class="px-2 py-0.5 text-sm text-zinc-500 hover:text-zinc-950 rounded border border-zinc-200 cursor-pointer">Esc</button>
+        </form>
+      </div>
+      <p id="wise-note-text" class="text-sm text-zinc-600 leading-relaxed"></p>
+      <div class="bg-zinc-50 border border-zinc-200 rounded-md p-3 text-xs space-y-1 text-zinc-700 mono">
+        <div>Bank: <strong id="wise-bank" class="text-zinc-950"></strong></div>
+        <div>Account: <strong id="wise-acc" class="text-zinc-950"></strong></div>
+        <div>Holder: <strong id="wise-name" class="text-zinc-950"></strong></div>
+        <div>Currency: <strong class="text-zinc-950">Vietnam (VND)</strong></div>
+      </div>
+      <a id="wise-email-btn" href="#" class="block w-full text-center py-2.5 px-4 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition">
+        Send sprint brief to tofu
+      </a>
+    </div>
+  </dialog>
+
+  <script>
+    const I18N = {
+      en: {
+        hero_title: "Four standalone Python kits for desktop MCP control, Kaggle GPUs, leak-free tabular ML, and financial PDF search.",
+        hero_desc: "I extracted these from working automation and data engineering projects, stripped machine-specific paths and keys, and added offline quickstart scripts that finish in a few seconds.",
+        p0_desc: "Uses mss and OpenCV frame diffs to watch a target window, and PyDirectInput hardware ScanCodes so DirectX apps and elevated UIs do not drop virtual clicks.",
+        p1_desc: "Wraps the Kaggle CLI with configurable subprocess timeouts so your editor can push GPU notebooks, poll kernel runs, and pull checkpoints back locally.",
+        p2_desc: "Computes vendor history using DuckDB ASOF LEFT JOIN strictly prior to invoice_date, plus an O(N log N) two-heap running median and a future-mutation assertion test.",
+        p3_desc: "Splits Markdown and PDF filings along section headings so financial tables stay intact. Runs locally via TF-IDF cosine search with Gemini, OpenAI, Ollama, or offline extractive mode.",
+        manifest_title: "Archive manifest",
+        m0: "mss + OpenCV frame-diff MCP & DirectX ScanCode input",
+        m1: "7-tool Kaggle kernel, dataset, and model MCP bridge",
+        m2: "Synthetic data generator, DuckDB ASOF SQL, isotonic GBDT & FastAPI UI",
+        m3: "Table-safe chunker, TF-IDF retriever, Gemini/OpenAI/Ollama adapters",
+        m4: "Use in unlimited personal and client apps (no raw template resale)",
+        bundle_title: "tofu-python-kits (v1.1)",
+        bundle_sub: "Instant .zip download · Single commercial license",
+        btn_polar_bundle: "Buy via Polar.sh ($19 · Card / Apple Pay)",
+        btn_vietqr_bundle: "Pay via VietQR (399.000đ · Vietnam bank)",
+        bundle_note: "Polar delivers the .zip immediately on payment. For VietQR transfers, enter your email in the QR modal and send the confirmation draft so I can reply with the link.",
+        gig_title: "24h custom Python / scraping sprint",
+        gig_sub: "Async delivery · Sample output before full payment",
+        gig_desc: "Small Playwright scraper, CSV/SQL cleanup script, FastAPI endpoint, or custom MCP server delivered as a runnable repo within 24 hours.",
+        btn_polar_gig: "Book 24h sprint via Polar.sh ($29)",
+        btn_vietqr_gig: "VietQR (499k)",
+        btn_wise: "Wise / Remitly",
+        qr_email_label: "Delivery email for your .zip link:",
+        qr_confirm_btn: "Email transfer receipt for download link"
+      },
+      vi: {
+        hero_title: "4 bộ mã nguồn Python cho điều khiển MCP trên Windows, GPU Kaggle, ML chống rò rỉ dữ liệu và RAG tài chính.",
+        hero_desc: "Mình tách ra từ các dự án automation và data thực tế, dọn sạch đường dẫn máy cá nhân và API key, kèm script quickstart chạy thử offline trong vài giây.",
+        p0_desc: "Theo dõi biến đổi khung hình bằng mss + OpenCV diff và gửi phím/chuột chuẩn phần cứng DirectX ScanCode để app đồ họa hoặc cửa sổ quyền cao không bỏ sót thao tác.",
+        p1_desc: "Gói lại Kaggle CLI với timeout cấu hình được, giúp editor đẩy notebook lên GPU miễn phí, theo dõi trạng thái và kéo checkpoint về máy.",
+        p2_desc: "Tính lịch sử nhà cung cấp bằng DuckDB ASOF LEFT JOIN luôn trước invoice_date, kèm thuật toán two-heap median O(N log N) và bài test đột biến chống rò rỉ tương lai.",
+        p3_desc: "Cắt tài liệu theo đề mục để giữ nguyên bảng số liệu tài chính. Tìm kiếm cục bộ bằng TF-IDF cosine, nối được với Gemini, OpenAI, Ollama hoặc chạy trích xuất offline.",
+        manifest_title: "Danh mục tệp trong file .zip",
+        m0: "MCP theo dõi màn hình mss/OpenCV và nhập liệu DirectX ScanCode",
+        m1: "Cầu nối 7 tool MCP cho Kaggle kernel, dataset và model",
+        m2: "Sinh dữ liệu giả lập, DuckDB ASOF SQL, isotonic GBDT và giao diện FastAPI",
+        m3: "Chunker giữ nguyên bảng, tìm kiếm TF-IDF và adapter Gemini/OpenAI/Ollama",
+        m4: "Dùng thoải mái cho dự án cá nhân hoặc làm cho khách (không bán lại bộ gốc)",
+        bundle_title: "tofu-python-kits (v1.1)",
+        bundle_sub: "Tải ngay file .zip · Giấy phép thương mại",
+        btn_polar_bundle: "Mua qua Polar.sh ($19 · Thẻ / Apple Pay)",
+        btn_vietqr_bundle: "Chuyển khoản VietQR (399.000đ)",
+        bundle_note: "Thanh toán qua Polar sẽ nhận file .zip tự động ngay. Nếu chuyển VietQR, nhập email vào khung QR rồi bấm gửi email xác nhận để mình gửi link tải.",
+        gig_title: "Thuê viết tool Python / cào dữ liệu trong 24h",
+        gig_sub: "Làm việc qua tin nhắn · Xem kết quả mẫu trước khi chốt",
+        gig_desc: "Tool cào dữ liệu Playwright, làm sạch CSV/SQL, API FastAPI hoặc MCP server riêng, bàn giao trọn repo chạy được trong vòng 24 giờ.",
+        btn_polar_gig: "Đặt gói 24h qua Polar.sh ($29)",
+        btn_vietqr_gig: "VietQR (499k)",
+        btn_wise: "Wise / Remitly",
+        qr_email_label: "Email nhận link tải file .zip của bạn:",
+        qr_confirm_btn: "Gửi email xác nhận để nhận link tải"
+      }
+    };
+
+    let currentLang = "en";
+    let currentQrType = "bundle";
+
+    function setLang(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("btn-lang-en").className = lang === "en"
+        ? "px-2 py-1 rounded font-medium bg-white text-zinc-950 border border-zinc-200 cursor-pointer"
+        : "px-2 py-1 rounded font-medium text-zinc-600 hover:text-zinc-950 cursor-pointer";
+      document.getElementById("btn-lang-vi").className = lang === "vi"
+        ? "px-2 py-1 rounded font-medium bg-white text-zinc-950 border border-zinc-200 cursor-pointer"
+        : "px-2 py-1 rounded font-medium text-zinc-600 hover:text-zinc-950 cursor-pointer";
+
+      document.getElementById("bundle-price").textContent = lang === "vi" ? "399.000đ" : "$19";
+      document.getElementById("bundle-alt-price").textContent = lang === "vi" ? "$19 via Polar" : "399.000đ VietQR";
+      document.getElementById("gig-price").textContent = lang === "vi" ? "499.000đ" : "$29";
+      document.getElementById("gig-alt-price").textContent = lang === "vi" ? "$29 via Polar" : "499.000đ VietQR";
+    }
+
+    function activateTab(index) {
+      for (let i = 0; i < 4; i++) {
+        const tab = document.getElementById(`tab-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const active = i === index;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        if (active) {
+          panel.removeAttribute("hidden");
+          panel.setAttribute("tabindex", "0");
+        } else {
+          panel.setAttribute("hidden", "until-found");
+          panel.removeAttribute("tabindex");
+        }
+      }
+    }
+
+    document.querySelectorAll('[role="tabpanel"]').forEach((panel, idx) => {
+      panel.addEventListener("beforematch", () => activateTab(idx));
+    });
+
+    function openPolarCheckout(kind) {
+      const cfg = window.TOFU_CONFIG || {};
+      const url = kind === "gig" ? cfg.polarCustomGigUrl : cfg.polarBundleCheckoutUrl;
+      if (!url || url.includes("REPLACE_WITH")) {
+        alert("Set polarBundleCheckoutUrl / polarCustomGigUrl in storefront/config.js first, or use VietQR.");
+        return;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function prepareVietQR(kind) {
+      currentQrType = kind;
+      refreshVietQR();
+      const dlg = document.getElementById("vietqr-dialog");
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function refreshVietQR() {
+      const cfg = window.TOFU_CONFIG || {};
+      const vq = cfg.vietqr || {};
+      const amount = currentQrType === "gig" ? (vq.gigAmountVnd || 499000) : (vq.bundleAmountVnd || 399000);
+      const email = (document.getElementById("buyer-email").value || "you@gmail.com").trim();
+      const memo = `TOFU ${currentQrType.toUpperCase()} ${email}`.slice(0, 50);
+      const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(vq.bankId || "MB")}-${encodeURIComponent(vq.accountNo || "0000000000")}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(vq.accountName || "TOFU LABS")}`;
+
+      document.getElementById("vietqr-img").src = qrUrl;
+      document.getElementById("qr-bank").textContent = vq.bankId || "MB";
+      document.getElementById("qr-acc").textContent = vq.accountNo || "0000000000";
+      document.getElementById("qr-amount").textContent = amount.toLocaleString("vi-VN") + " VND";
+      document.getElementById("qr-memo").textContent = memo;
+
+      const subject = encodeURIComponent(`[tofu] Paid ${currentQrType.toUpperCase()} via VietQR`);
+      const body = encodeURIComponent(`Hi tofu,\n\nTransferred ${amount.toLocaleString("vi-VN")} VND with memo: ${memo}\nDelivery email: ${email}\n`);
+      document.getElementById("qr-mailto-btn").href = `mailto:${cfg.supportEmail || "tofu.labs.dev@gmail.com"}?subject=${subject}&body=${body}`;
+    }
+
+    function prepareWiseDialog() {
+      const cfg = window.TOFU_CONFIG || {};
+      const vq = cfg.vietqr || {};
+      document.getElementById("wise-note-text").textContent = cfg.wiseTransferNote || "";
+      document.getElementById("wise-bank").textContent = vq.bankId || "MB";
+      document.getElementById("wise-acc").textContent = vq.accountNo || "0000000000";
+      document.getElementById("wise-name").textContent = vq.accountName || "TOFU LABS";
+      document.getElementById("wise-email-btn").href = `mailto:${cfg.supportEmail || "tofu.labs.dev@gmail.com"}?subject=${encodeURIComponent("[tofu] Custom 24h sprint brief")}`;
+      const dlg = document.getElementById("wise-dialog");
+      if (!dlg.open) dlg.showModal();
+    }
+
+    // Modern Web Guidance: closedBy="any" progressive fallback
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const cfg = window.TOFU_CONFIG || {};
+      document.getElementById("nav-support").href = `mailto:${cfg.supportEmail || "tofu.labs.dev@gmail.com"}`;
+      setLang("en");
+    });
+  </script>
+</body>
+</html>
