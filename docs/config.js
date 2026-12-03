@@ -9,13 +9,13 @@ window.TOFU_CONFIG = {
 
   // VietQR domestic bank transfer
   vietqr: {
-    bankId: "MB",
-    accountNo: "0000000000",
-    accountName: "TOFU LABS",
+    bankId: "VCB",
+    accountNo: "1039918867",
+    accountName: "TA VAN BANG",
     bundleAmountVnd: 399000,
     gigAmountVnd: 499000
   },
 
   wiseTransferNote: "Send via Wise or Remitly directly to the Vietnam NAPAS bank account below. Funds arrive in VND within minutes.",
-  supportEmail: "tofu.labs.dev@gmail.com"
+  supportEmail: "tavanbang2005@gmail.com"
 };
