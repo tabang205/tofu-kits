@@ -263,7 +263,7 @@ res = answer_with_provider(query, hits, provider="auto")</code></pre>
               <p data-i18n="gig_sub" class="text-xs text-zinc-500 mt-0.5">Async delivery · Sample output before full payment</p>
             </div>
             <div class="text-right">
-              <div id="gig-price" class="mono text-lg font-semibold text-zinc-950">$29</div>
+              <div id="gig-price" class="mono text-lg font-semibold text-zinc-950">$19</div>
               <div id="gig-alt-price" class="mono text-xs text-zinc-500">499.000đ</div>
             </div>
           </div>
@@ -272,7 +272,7 @@ res = answer_with_provider(query, hits, provider="auto")</code></pre>
           </p>
           <div class="space-y-2">
             <button type="button" onclick="openPolarCheckout('gig')" class="w-full py-2 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs transition cursor-pointer" data-i18n="btn_polar_gig">
-              Book 24h sprint via Polar.sh ($29)
+              Book 24h sprint via Polar.sh ($19)
             </button>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" command="show-modal" commandfor="vietqr-dialog" onclick="prepareVietQR('gig')" class="py-2 px-3 rounded-md bg-zinc-50 hover:bg-zinc-100 text-zinc-800 font-medium text-xs border border-zinc-200 transition cursor-pointer" data-i18n="btn_vietqr_gig">
@@ -364,7 +364,7 @@ res = answer_with_provider(query, hits, provider="auto")</code></pre>
         gig_title: "24h custom Python / scraping sprint",
         gig_sub: "Async delivery · Sample output before full payment",
         gig_desc: "Small Playwright scraper, CSV/SQL cleanup script, FastAPI endpoint, or custom MCP server delivered as a runnable repo within 24 hours.",
-        btn_polar_gig: "Book 24h sprint via Polar.sh ($29)",
+        btn_polar_gig: "Book 24h sprint via Polar.sh ($19)",
         btn_vietqr_gig: "VietQR (499k)",
         btn_wise: "Wise / Remitly",
         qr_email_label: "Delivery email for your .zip link:",
@@ -391,7 +391,7 @@ res = answer_with_provider(query, hits, provider="auto")</code></pre>
         gig_title: "Thuê viết tool Python / cào dữ liệu trong 24h",
         gig_sub: "Làm việc qua tin nhắn · Xem kết quả mẫu trước khi chốt",
         gig_desc: "Tool cào dữ liệu Playwright, làm sạch CSV/SQL, API FastAPI hoặc MCP server riêng, bàn giao trọn repo chạy được trong vòng 24 giờ.",
-        btn_polar_gig: "Đặt gói 24h qua Polar.sh ($29)",
+        btn_polar_gig: "Đặt gói 24h qua Polar.sh ($19)",
         btn_vietqr_gig: "VietQR (499k)",
         btn_wise: "Wise / Remitly",
         qr_email_label: "Email nhận link tải file .zip của bạn:",
@@ -418,8 +418,8 @@ res = answer_with_provider(query, hits, provider="auto")</code></pre>
 
       document.getElementById("bundle-price").textContent = lang === "vi" ? "399.000đ" : "$14";
       document.getElementById("bundle-alt-price").textContent = lang === "vi" ? "$14 via Polar" : "399.000đ VietQR";
-      document.getElementById("gig-price").textContent = lang === "vi" ? "499.000đ" : "$29";
-      document.getElementById("gig-alt-price").textContent = lang === "vi" ? "$29 via Polar" : "499.000đ VietQR";
+      document.getElementById("gig-price").textContent = lang === "vi" ? "499.000đ" : "$19";
+      document.getElementById("gig-alt-price").textContent = lang === "vi" ? "$19 via Polar" : "499.000đ VietQR";
     }
 
     function activateTab(index) {
