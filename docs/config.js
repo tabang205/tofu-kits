@@ -4,7 +4,7 @@ window.TOFU_CONFIG = {
   tagline: "Python MCP servers, leak-free tabular ML, and local RAG scripts",
 
   // Polar.sh checkout links (Card / Apple Pay -> VND bank payout via Stripe Connect Express)
-  polarBundleCheckoutUrl: "https://buy.polar.sh/polar_cl_REPLACE_WITH_YOUR_BUNDLE_ID",
+  polarBundleCheckoutUrl: "https://buy.polar.sh/polar_cl_AjXi7lpIGbJ1VTDggXdHPZ5OZWksva72M1TLA2mSlFT",
   polarCustomGigUrl: "https://buy.polar.sh/polar_cl_OGqJePQIGKIhOEvMACKOmvuY7PaL06TFus7hT3cWwoH",
 
   // VietQR domestic bank transfer
