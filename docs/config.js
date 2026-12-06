@@ -12,8 +12,8 @@ window.TOFU_CONFIG = {
     bankId: "VCB",
     accountNo: "1039918867",
     accountName: "TA VAN BANG",
-    bundleAmountVnd: 399000,
-    gigAmountVnd: 499000
+    bundleAmountVnd: 199000,
+    gigAmountVnd: 299000
   },
 
   wiseTransferNote: "Send via Wise or Remitly directly to the Vietnam NAPAS bank account below. Funds arrive in VND within minutes.",
